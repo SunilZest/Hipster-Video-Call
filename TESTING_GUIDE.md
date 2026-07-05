@@ -1,6 +1,6 @@
 # Testing Guide - Amazon Chime Video Call App
 
-## 🚀 Quick Test Instructions
+## Quick Test Instructions
 
 ### Prerequisites
 - 2 Android devices (or 1 device + 1 emulator)
@@ -9,7 +9,7 @@
 
 ---
 
-## 📱 Test Scenario 1: Create and Join Meeting
+## Test Scenario 1: Create and Join Meeting
 
 ### Device A (Host) Steps:
 1. Launch the app
@@ -38,7 +38,7 @@
 
 ---
 
-## 🎥 Test Scenario 2: Video Controls
+## Test Scenario 2: Video Controls
 
 ### On Both Devices:
 
@@ -63,7 +63,7 @@
 
 ---
 
-## 🛑 Test Scenario 3: Leave Meeting
+## Test Scenario 3: Leave Meeting
 
 ### On Any Device:
 1. Tap the **Leave** button (red phone icon)
@@ -79,7 +79,7 @@
 
 ---
 
-## 📋 Verification Checklist
+## Verification Checklist
 
 ### Build & Installation
 - [ ] `flutter build apk --debug` → Success (no errors)
@@ -132,7 +132,7 @@
 
 ---
 
-## 🐛 Common Issues & Solutions
+## Common Issues & Solutions
 
 ### Issue 1: "Audio fail to start" on Client Join
 **Symptom**: PlatformException(JOIN_ERROR, Audio fail to start, null, null)
@@ -196,7 +196,7 @@ if (type == 'client' && mediaPlacement == null) {
 
 ---
 
-## 📊 Logcat Debugging
+## Logcat Debugging
 
 ### View Chime SDK Logs
 ```bash
@@ -220,7 +220,7 @@ E/DefaultAudioClientController: Current audio client state INITIALIZED is invali
 
 ---
 
-## 🎬 Video Recording (Optional)
+## Video Recording (Optional)
 
 For bug reports or demos, record the test session:
 
@@ -264,7 +264,7 @@ After any code changes, verify:
 
 ---
 
-## 📞 Support
+## Support
 
 ### Logs to Collect for Bug Reports
 1. Flutter logs: `flutter logs > flutter_output.txt`
@@ -280,7 +280,7 @@ After any code changes, verify:
 
 ---
 
-## 🎉 Test Complete!
+## Test Complete!
 
 If all checks pass:
 - ✅ Implementation is working correctly
