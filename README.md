@@ -1,6 +1,6 @@
 # Hipster Video Call
 
-A Flutter-based real-time 1:1 video calling application powered by **Amazon Chime SDK** for Android. Features a modern dark UI with a pink/red gradient theme, two-way audio and video, and a clever workaround for backend `MediaPlacement` API issues using encoded Room IDs.
+A Flutter-based real-time 1:1 video calling application powered by **Amazon Chime SDK** for Android. Features a modern dark UI with a pink/red gradient theme.
 
 ---
 
