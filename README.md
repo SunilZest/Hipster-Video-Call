@@ -68,7 +68,7 @@ metting_hipster/
 ### 1. Clone / Open the project
 
 ```bash
-cd d:\projects\assigmment_test\metting_hipster
+https://github.com/SunilZest/Hipster-Video-Call.git
 ```
 
 ### 2. Get dependencies
