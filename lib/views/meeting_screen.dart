@@ -145,7 +145,7 @@ class _VideoGrid extends StatelessWidget {
       );
     }
 
-    // 1:1 call: remote fills screen, local is PiP overlay
+   
     if (remoteTiles.isNotEmpty) {
       return Stack(
         children: [
@@ -205,8 +205,7 @@ class _VideoGrid extends StatelessWidget {
       );
     }
 
-    // Local camera is ready but remote hasn't joined yet
-    // Show local camera full-screen with a "waiting" badge
+
     return Stack(
       children: [
         if (localTile != null)

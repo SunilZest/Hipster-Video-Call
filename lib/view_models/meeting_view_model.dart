@@ -41,9 +41,6 @@ class MeetingViewModel extends ChangeNotifier {
 
   StreamSubscription<ChimeTileState>? _tileAddedSub;
   StreamSubscription<int>? _tileRemovedSub;
-
-  // ── Getters ──────────────────────────────────────────────────────────────────
-
   MeetingStatus get status => _status;
   MeetingResponse? get currentMeetingData => _currentMeetingData;
   String? get errorMessage => _errorMessage;
@@ -62,7 +59,7 @@ class MeetingViewModel extends ChangeNotifier {
   List<ChimeTileState> get remoteTiles =>
       _tiles.values.where((t) => !t.isLocalTile && !t.isContentShare).toList();
 
-  // ── Logging ───────────────────────────────────────────────────────────────────
+ 
 
   void _addLog(String event) {
     final ts = DateTime.now().toString().split(' ').last.substring(0, 8);
@@ -76,7 +73,6 @@ class MeetingViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ── Public actions ────────────────────────────────────────────────────────────
 
   Future<void> createMeetingInstance() async {
     _updateStatus(MeetingStatus.joining);
@@ -212,7 +208,6 @@ class MeetingViewModel extends ChangeNotifier {
     _updateStatus(MeetingStatus.disconnected);
   }
 
-  // ── Permission handling ───────────────────────────────────────────────────────
 
   /// Requests microphone + camera (used by Create Meeting — full audio+video).
   Future<void> _ensurePermissions() async {
@@ -262,7 +257,7 @@ class MeetingViewModel extends ChangeNotifier {
     }
   }
 
-  // ── Internal session setup ────────────────────────────────────────────────────
+ 
 
   Future<void> _initializeChimeSession({bool videoOnly = false}) async {
     if (_currentMeetingData == null) {
@@ -340,7 +335,7 @@ class MeetingViewModel extends ChangeNotifier {
     _tileRemovedSub = null;
   }
 
-  // ── Media placement key lookup ────────────────────────────────────────────────
+
 
   String? _lookup(Map<String, dynamic> mp, String key) {
     final normalized = <String, dynamic>{

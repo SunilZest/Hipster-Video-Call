@@ -15,7 +15,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final TextEditingController _idController = TextEditingController();
 
-  // ── Palette ────────────────────────────────────────────────────────────────
+
   static const Color _brandBlack = Color(0xFF121214);
   static const Color _brandPink = Color(0xFFE91E63);
   static const Color _brandRed = Color(0xFFD32F2F);
@@ -27,9 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  // ── Navigation helper ──────────────────────────────────────────────────────
-  // Reads the viewModel AFTER the async action finishes so the error/status
-  // reflects the latest state, not the snapshot from widget build time.
+ 
   void _goToMeeting() {
     final vm = context.read<MeetingViewModel>();
     if (vm.errorMessage == null && vm.status == MeetingStatus.connected) {
@@ -40,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // ── Actions ────────────────────────────────────────────────────────────────
+
 
   Future<void> _createMeeting() async {
     await context.read<MeetingViewModel>().createMeetingInstance();
@@ -167,7 +165,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mounted) _goToMeeting();
   }
 
-  // ── Build ──────────────────────────────────────────────────────────────────
+
 
   @override
   Widget build(BuildContext context) {
@@ -207,7 +205,6 @@ class _HomeScreenState extends State<HomeScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // ── Error banner ───────────────────────────────────────────
                 if (viewModel.errorMessage != null) ...[
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -240,7 +237,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: 24),
                 ],
 
-                // ── Create Meeting button ─────────────────────────────────
+               
                 _GradientButton(
                   label: 'Create Meeting Room',
                   icon: Icons.video_call_rounded,
@@ -248,7 +245,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   onTap: isJoining ? null : _createMeeting,
                 ),
 
-                // ── Divider ───────────────────────────────────────────────
+            
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 32.0),
                   child: Row(
@@ -275,7 +272,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                // ── Room ID text field ────────────────────────────────────
+              
                 TextField(
                   controller: _idController,
                   enabled: !isJoining,
@@ -330,7 +327,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // ── Join as Client button ─────────────────────────────────
+             
                 OutlinedButton(
                   onPressed: isJoining ? null : _joinMeeting,
                   style: OutlinedButton.styleFrom(
@@ -362,7 +359,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                // ── Loading indicator ─────────────────────────────────────
                 if (isJoining)
                   const Padding(
                     padding: EdgeInsets.only(top: 32.0),
@@ -382,7 +378,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-// ── Reusable gradient button ──────────────────────────────────────────────────
+
 
 class _GradientButton extends StatelessWidget {
   final String label;
