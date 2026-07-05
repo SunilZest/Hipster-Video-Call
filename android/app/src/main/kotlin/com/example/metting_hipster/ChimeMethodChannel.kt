@@ -159,15 +159,18 @@ class ChimeMethodChannel(
                     // Full mode: audio + video observers, start audio client
                     av.addAudioVideoObserver(audioVideoObserver)
                     av.addRealtimeObserver(realtimeObserver)
-                    av.start()
-                    sessionStarted = true
+                }
+
+                // av.start() is ALWAYS required — it initialises the Chime
+                // WebRTC session and is the prerequisite for video tiles to fire.
+                // In video-only mode we skip audio observers but still need start().
+                av.start()
+                sessionStarted = true
+
+                if (!videoOnly) {
                     Log.i(TAG, "av.start() succeeded (audio+video): $meetingId")
                 } else {
-                    // Video-only mode: skip av.start() entirely — no audio client,
-                    // no RECORD_AUDIO needed, no audio device contention.
-                    // Mark started so teardown knows the session is live.
-                    sessionStarted = true
-                    Log.i(TAG, "Joined video-only (no audio client): $meetingId")
+                    Log.i(TAG, "av.start() succeeded (video-only, no audio client): $meetingId")
                 }
 
                 av.startRemoteVideo()

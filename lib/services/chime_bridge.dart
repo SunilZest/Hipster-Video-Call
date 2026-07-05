@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 const _methodChannel = MethodChannel('com.example.metting_hipster/chime');
@@ -148,10 +151,36 @@ class ChimeVideoView extends StatefulWidget {
 }
 
 class _ChimeVideoViewState extends State<ChimeVideoView> {
+  bool _disposed = false;
+
   @override
   void dispose() {
+    _disposed = true;
     ChimeBridge.instance.unbindVideoView(widget.tileId).catchError((_) {});
     super.dispose();
+  }
+
+  /// Retries bindVideoView with exponential back-off.
+  /// The native [DefaultVideoRenderView] is registered in the factory's
+  /// [viewRegistry] synchronously inside `create()`, but the platform-view
+  /// surface can occasionally not be ready by the time `onPlatformViewCreated`
+  /// fires (race between Flutter compositor and native thread).
+  Future<void> _bindWithRetry({int attempt = 0}) async {
+    if (_disposed) return;
+    try {
+      await ChimeBridge.instance.bindVideoView(widget.tileId);
+      debugPrint('[ChimeVideoView] bindVideoView succeeded on attempt $attempt for tileId=${widget.tileId}');
+    } catch (e) {
+      if (_disposed) return;
+      if (attempt >= 5) {
+        debugPrint('[ChimeVideoView] bindVideoView failed after $attempt retries for tileId=${widget.tileId}: $e');
+        return;
+      }
+      final delay = Duration(milliseconds: 100 * (1 << attempt)); // 100,200,400,800,1600 ms
+      debugPrint('[ChimeVideoView] bindVideoView failed (attempt $attempt), retrying in ${delay.inMilliseconds}ms…');
+      await Future<void>.delayed(delay);
+      await _bindWithRetry(attempt: attempt + 1);
+    }
   }
 
   @override
@@ -164,7 +193,8 @@ class _ChimeVideoViewState extends State<ChimeVideoView> {
         creationParams: {'tileId': widget.tileId},
         creationParamsCodec: const StandardMessageCodec(),
         onPlatformViewCreated: (_) {
-          ChimeBridge.instance.bindVideoView(widget.tileId).catchError((_) {});
+          // Use addPostFrameCallback so the view is fully composed before binding
+          WidgetsBinding.instance.addPostFrameCallback((_) => _bindWithRetry());
         },
       ),
     );

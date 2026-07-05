@@ -302,8 +302,9 @@ class MeetingViewModel extends ChangeNotifier {
 
     _addLog('✓ Joined Amazon Chime meeting');
 
-    // Start local video after a short delay to ensure session is initialized
-    Future.delayed(const Duration(milliseconds: 500), () async {
+    // Start local video after a delay to give the Chime WebRTC session
+    // time to fully negotiate before the camera capture begins.
+    Future.delayed(const Duration(milliseconds: 1500), () async {
       try {
         await _chime.startLocalVideo();
         _isCameraEnabled = true;
